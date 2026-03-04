@@ -1,0 +1,19 @@
+{
+  "mcpServers": {
+    "jira": {
+      "command": "uv",
+      "args": [
+        "--directory",
+        "/absolute/path/to/jira-mcp-server",
+        "run",
+        "python",
+        "main.py"
+      ],
+      "env": {
+        "JIRA_URL": "https://your-company.atlassian.net",
+        "JIRA_EMAIL": "your-email@example.com",
+        "JIRA_TOKEN": "your-api-token-here"
+      }
+    }
+  }
+}

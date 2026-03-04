@@ -14,17 +14,21 @@ class JiraClient:
     """Async Jira API client"""
 
     def __init__(self):
-        self.base_url = os.getenv("JIRA_URL", "").rstrip('/')
-        self.email = os.getenv("JIRA_EMAIL")
-        self.token = os.getenv("JIRA_TOKEN")
-        self.api_version = "3"
+        # Support both JIRA_URL and JIRA_BASE_URL for compatibility
+        self.base_url = (os.getenv("JIRA_URL") or os.getenv("JIRA_BASE_URL") or "").rstrip('/')
+        self.token = os.getenv("JIRA_TOKEN") or os.getenv("JIRA_API_TOKEN")
+        # API version 2 for Red Hat Jira compatibility
+        self.api_version = "2"
 
-        if not all([self.base_url, self.email, self.token]):
-            raise ValueError("Missing Jira credentials in environment variables")
+        if not all([self.base_url, self.token]):
+            raise ValueError("Missing Jira credentials in environment variables: JIRA_URL (or JIRA_BASE_URL) and JIRA_TOKEN (or JIRA_API_TOKEN)")
 
-    def _get_auth(self) -> aiohttp.BasicAuth:
-        """Get basic auth credentials"""
-        return aiohttp.BasicAuth(self.email, self.token)
+    def _get_headers(self) -> Dict[str, str]:
+        """Get auth headers with Bearer token (for Red Hat Jira / Jira Data Center)"""
+        return {
+            "Authorization": f"Bearer {self.token}",
+            "Accept": "application/json"
+        }
 
     def _build_url(self, path: str) -> str:
         """Build full API URL"""
@@ -50,7 +54,7 @@ class JiraClient:
             aiohttp.ClientError: On HTTP errors
         """
         url = self._build_url(path)
-        auth = self._get_auth()
+        headers = self._get_headers()
 
         logger.debug(f"GET {url} with params {params}")
 
@@ -58,8 +62,7 @@ class JiraClient:
             async with session.get(
                 url,
                 params=params,
-                auth=auth,
-                headers={"Accept": "application/json"},
+                headers=headers,
             ) as response:
                 response.raise_for_status()
                 return await response.json()
@@ -85,7 +88,8 @@ class JiraClient:
             aiohttp.ClientError: On HTTP errors
         """
         url = self._build_url(path)
-        auth = self._get_auth()
+        headers = self._get_headers()
+        headers["Content-Type"] = "application/json"
 
         logger.debug(f"POST {url} with body {json_data}")
 
@@ -94,11 +98,7 @@ class JiraClient:
                 url,
                 json=json_data,
                 params=params,
-                auth=auth,
-                headers={
-                    "Accept": "application/json",
-                    "Content-Type": "application/json"
-                },
+                headers=headers,
             ) as response:
                 response.raise_for_status()
 
@@ -129,7 +129,8 @@ class JiraClient:
             aiohttp.ClientError: On HTTP errors
         """
         url = self._build_url(path)
-        auth = self._get_auth()
+        headers = self._get_headers()
+        headers["Content-Type"] = "application/json"
 
         logger.debug(f"PUT {url} with body {json_data}")
 
@@ -138,11 +139,7 @@ class JiraClient:
                 url,
                 json=json_data,
                 params=params,
-                auth=auth,
-                headers={
-                    "Accept": "application/json",
-                    "Content-Type": "application/json"
-                },
+                headers=headers,
             ) as response:
                 response.raise_for_status()
 
@@ -170,7 +167,7 @@ class JiraClient:
             aiohttp.ClientError: On HTTP errors
         """
         url = self._build_url(path)
-        auth = self._get_auth()
+        headers = self._get_headers()
 
         logger.debug(f"DELETE {url}")
 
@@ -178,8 +175,7 @@ class JiraClient:
             async with session.delete(
                 url,
                 params=params,
-                auth=auth,
-                headers={"Accept": "application/json"},
+                headers=headers,
             ) as response:
                 response.raise_for_status()
                 return {"status": "success", "deleted": True}

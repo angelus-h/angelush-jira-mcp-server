@@ -8,14 +8,14 @@ import logging
 from typing import Dict, Any, Optional, List
 from mcp.server.fastmcp import FastMCP
 
-from helpers.jira_client import jira_client
-from helpers.utils import (
+from .helpers.jira_client import jira_client
+from .helpers.utils import (
     format_datetime,
     parse_description,
     build_jql,
     extract_issue_keys,
 )
-from helpers.constants import DEFAULT_MAX_RESULTS, STANDARD_FIELDS
+from .helpers.constants import DEFAULT_MAX_RESULTS, STANDARD_FIELDS
 
 logger = logging.getLogger(__name__)
 

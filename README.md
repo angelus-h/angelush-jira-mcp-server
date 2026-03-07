@@ -341,7 +341,7 @@ Red Hat Jira (Jira Data Center/Server) **Personal Access Token (PAT)** használ,
 
 1. **Belépés Jira-ba:**
    ```
-   https://issues.redhat.com
+   https://your-jira-instance.com
    ```
 
 2. **Profile megnyitása:**
@@ -365,16 +365,16 @@ Red Hat Jira (Jira Data Center/Server) **Personal Access Token (PAT)** használ,
 
 **Temporary (jelenlegi shell):**
 ```bash
-export JIRA_BASE_URL="https://issues.redhat.com"
+export JIRA_BASE_URL="https://your-jira-instance.com"
 export JIRA_API_TOKEN="your-token-here"
-export JIRA_EMAIL="your-email@redhat.com"  # Optional, de ajánlott
+export JIRA_EMAIL="your-email@your-company.com"  # Optional, de ajánlott
 ```
 
 **Permanent (~/.bashrc vagy ~/.zshrc):**
 ```bash
-echo 'export JIRA_BASE_URL="https://issues.redhat.com"' >> ~/.bashrc
+echo 'export JIRA_BASE_URL="https://your-jira-instance.com"' >> ~/.bashrc
 echo 'export JIRA_API_TOKEN="your-token-here"' >> ~/.bashrc
-echo 'export JIRA_EMAIL="your-email@redhat.com"' >> ~/.bashrc
+echo 'export JIRA_EMAIL="your-email@your-company.com"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
@@ -405,9 +405,9 @@ Fájl: `~/Library/Application Support/Claude/claude_desktop_config.json`
         "main.py"
       ],
       "env": {
-        "JIRA_BASE_URL": "https://issues.redhat.com",
+        "JIRA_BASE_URL": "https://your-jira-instance.com",
         "JIRA_API_TOKEN": "your-personal-access-token-here",
-        "JIRA_EMAIL": "your-email@redhat.com"
+        "JIRA_EMAIL": "your-email@your-company.com"
       }
     }
   }
@@ -431,9 +431,9 @@ Fájl: `~/.config/Claude/claude_desktop_config.json`
         "main.py"
       ],
       "env": {
-        "JIRA_BASE_URL": "https://issues.redhat.com",
+        "JIRA_BASE_URL": "https://your-jira-instance.com",
         "JIRA_API_TOKEN": "your-personal-access-token-here",
-        "JIRA_EMAIL": "your-email@redhat.com"
+        "JIRA_EMAIL": "your-email@your-company.com"
       }
     }
   }
@@ -672,7 +672,7 @@ echo $JIRA_BASE_URL
 echo $JIRA_API_TOKEN
 
 # Ha üresek, állítsd be:
-export JIRA_BASE_URL="https://issues.redhat.com"
+export JIRA_BASE_URL="https://your-jira-instance.com"
 export JIRA_API_TOKEN="your-token"
 
 # Vagy source ~/.bashrc ha ott van
@@ -831,7 +831,7 @@ Curl-lel működik, de az MCP server 401-et ad.
 ┌─────────────────────────────────────────┐
 │       Jira REST API v2                  │
 │  • Red Hat Jira (Data Center/Server)   │
-│  • https://issues.redhat.com            │
+│  • https://your-jira-instance.com            │
 └─────────────────────────────────────────┘
 ```
 
@@ -1022,10 +1022,10 @@ Apache License 2.0 - see [LICENSE](LICENSE) file.
 
 ## 👤 Author
 
-**Miklos Greczi** (mgreczi@redhat.com)
+**Miklos Greczi** (your-email@example.com)
 
 - GitHub: [@mgreczi](https://github.com/mgreczi)
-- Red Hat Jira: [mgreczi](https://issues.redhat.com/secure/ViewProfile.jspa?name=mgreczi)
+- Red Hat Jira: [mgreczi](https://your-jira-instance.com/secure/ViewProfile.jspa?name=mgreczi)
 
 ---
 
@@ -1042,11 +1042,11 @@ Apache License 2.0 - see [LICENSE](LICENSE) file.
 
 **Issues:**
 - Open GitHub issue
-- Contact: mgreczi@redhat.com
+- Contact: your-email@example.com
 
 **Red Hat Internal:**
 - Slack: `#konflux-infra` channel
-- Email: mgreczi@redhat.com
+- Email: your-email@example.com
 
 ---
 

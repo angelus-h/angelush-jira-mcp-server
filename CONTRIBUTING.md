@@ -145,7 +145,7 @@ git push origin feature/your-feature-name
 
 - Open an issue for questions
 - Tag issues with `question` label
-- Contact: mgreczi@redhat.com
+- Contact: your-email@example.com
 
 ## License
 

@@ -4,9 +4,6 @@ version = "0.1.0"
 description = "Model Context Protocol (MCP) server for Jira integration - AI-powered Jira automation and analysis"
 readme = "README.md"
 requires-python = ">=3.10"
-authors = [
-    { name = "Miklos Greczi", email = "mgreczi@redhat.com" }
-]
 keywords = ["mcp", "jira", "ai", "automation", "atlassian"]
 classifiers = [
     "Development Status :: 4 - Beta",

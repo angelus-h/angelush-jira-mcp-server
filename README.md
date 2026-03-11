@@ -17,11 +17,11 @@ Model Context Protocol (MCP) server, amely 14 speciális tool-t biztosít Jira i
 - [14 MCP Tool](#14-mcp-tool)
 - [Telepítés](#telepítés)
 - [Konfiguráció](#konfiguráció)
-  - [Red Hat Jira Personal Access Token](#red-hat-jira-personal-access-token)
-  - [Claude Desktop Setup](#claude-desktop-setup)
+ - [Red Hat Jira Personal Access Token](#red-hat-jira-personal-access-token)
+ - [Claude Desktop Setup](#claude-desktop-setup)
 - [Használat](#használat)
-  - [Példa lekérdezések](#példa-lekérdezések)
-  - [Tool dokumentáció](#tool-dokumentáció)
+ - [Példa lekérdezések](#példa-lekérdezések)
+ - [Tool dokumentáció](#tool-dokumentáció)
 - [Fejlesztés](#fejlesztés)
 - [Troubleshooting](#troubleshooting)
 - [Architektúra](#architektúra)
@@ -37,18 +37,18 @@ Az **MCP (Model Context Protocol)** egy nyílt protokoll, amely lehetővé teszi
 
 ```
 ┌─────────────────┐
-│  Claude Desktop │ ← Te természetes nyelven kommunikálsz
+│ Claude Desktop │ ← Te természetes nyelven kommunikálsz
 └────────┬────────┘
-         │ MCP Protocol
-         │
+     │ MCP Protocol
+     │
 ┌────────▼────────────────┐
-│   Jira MCP Server       │ ← 14 tool Jira műveletekhez
-│   (ez a projekt)        │
+│  Jira MCP Server    │ ← 14 tool Jira műveletekhez
+│  (ez a projekt)    │
 └────────┬────────────────┘
-         │ HTTP (Bearer Token)
-         │
+     │ HTTP (Bearer Token)
+     │
 ┌────────▼────────┐
-│  Jira REST API  │ ← Red Hat Jira / Jira Data Center
+│ Jira REST API │ ← Red Hat Jira / Jira Data Center
 └─────────────────┘
 ```
 
@@ -179,9 +179,9 @@ Egy jegy összes kommentjének lekérése.
 **Visszaadja:**
 - Total comment count
 - List of comments:
-  - Author name
-  - Created/Updated timestamp
-  - Comment body text
+ - Author name
+ - Created/Updated timestamp
+ - Comment body text
 
 ---
 
@@ -214,11 +214,11 @@ Egy jegyhez elérhető állapotváltások lekérése.
 **Visszaadja:**
 ```json
 {
-  "transitions": [
-    {"id": "21", "name": "In Progress", "to_status": "In Progress"},
-    {"id": "31", "name": "Done", "to_status": "Done"},
-    {"id": "41", "name": "Blocked", "to_status": "Blocked"}
-  ]
+ "transitions": [
+  {"id": "21", "name": "In Progress", "to_status": "In Progress"},
+  {"id": "31", "name": "Done", "to_status": "Done"},
+  {"id": "41", "name": "Blocked", "to_status": "Blocked"}
+ ]
 }
 ```
 
@@ -325,7 +325,7 @@ uv sync
 **pip-pel:**
 ```bash
 python -m venv venv
-source venv/bin/activate  # Windows: venv\Scripts\activate
+source venv/bin/activate # Windows: venv\Scripts\activate
 pip install -e .
 ```
 
@@ -340,26 +340,26 @@ Red Hat Jira (Jira Data Center/Server) **Personal Access Token (PAT)** használ,
 #### Token generálás lépései:
 
 1. **Belépés Jira-ba:**
-   ```
-   https://your-jira-instance.com
-   ```
+  ```
+  https://your-jira-instance.com
+  ```
 
 2. **Profile megnyitása:**
-   ```
-   Jobb felső sarok → Profile → Personal Access Tokens
-   ```
+  ```
+  Jobb felső sarok → Profile → Personal Access Tokens
+  ```
 
 3. **Token létrehozása:**
-   - Kattints: **"Create token"**
-   - Token name: `Jira MCP Server`
-   - Expiry: `90 days` (vagy hosszabb)
-   - Click: **"Create"**
+  - Kattints: **"Create token"**
+  - Token name: `Jira MCP Server`
+  - Expiry: `90 days` (vagy hosszabb)
+  - Click: **"Create"**
 
 4. **Token mentése:**
-   ```bash
-   # FONTOS: Csak egyszer látod, másold ki azonnal!
-   export JIRA_API_TOKEN="your-token-here"
-   ```
+  ```bash
+  # FONTOS: Csak egyszer látod, másold ki azonnal!
+  export JIRA_API_TOKEN="your-token-here"
+  ```
 
 #### Environment változók beállítása:
 
@@ -367,7 +367,7 @@ Red Hat Jira (Jira Data Center/Server) **Personal Access Token (PAT)** használ,
 ```bash
 export JIRA_BASE_URL="https://your-jira-instance.com"
 export JIRA_API_TOKEN="your-token-here"
-export JIRA_EMAIL="your-email@your-company.com"  # Optional, de ajánlott
+export JIRA_EMAIL="your-email@your-company.com" # Optional, de ajánlott
 ```
 
 **Permanent (~/.bashrc vagy ~/.zshrc):**
@@ -394,23 +394,23 @@ Fájl: `~/Library/Application Support/Claude/claude_desktop_config.json`
 
 ```json
 {
-  "mcpServers": {
-    "jira": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "/Users/your-username/repos/jira-mcp-server",
-        "run",
-        "python",
-        "main.py"
-      ],
-      "env": {
-        "JIRA_BASE_URL": "https://your-jira-instance.com",
-        "JIRA_API_TOKEN": "your-personal-access-token-here",
-        "JIRA_EMAIL": "your-email@your-company.com"
-      }
-    }
+ "mcpServers": {
+  "jira": {
+   "command": "uv",
+   "args": [
+    "--directory",
+    "/Users/your-username/repos/jira-mcp-server",
+    "run",
+    "python",
+    "main.py"
+   ],
+   "env": {
+    "JIRA_BASE_URL": "https://your-jira-instance.com",
+    "JIRA_API_TOKEN": "your-personal-access-token-here",
+    "JIRA_EMAIL": "your-email@your-company.com"
+   }
   }
+ }
 }
 ```
 
@@ -420,23 +420,23 @@ Fájl: `~/.config/Claude/claude_desktop_config.json`
 
 ```json
 {
-  "mcpServers": {
-    "jira": {
-      "command": "uv",
-      "args": [
-        "--directory",
-        "/home/your-username/repos/jira-mcp-server",
-        "run",
-        "python",
-        "main.py"
-      ],
-      "env": {
-        "JIRA_BASE_URL": "https://your-jira-instance.com",
-        "JIRA_API_TOKEN": "your-personal-access-token-here",
-        "JIRA_EMAIL": "your-email@your-company.com"
-      }
-    }
+ "mcpServers": {
+  "jira": {
+   "command": "uv",
+   "args": [
+    "--directory",
+    "/home/your-username/repos/jira-mcp-server",
+    "run",
+    "python",
+    "main.py"
+   ],
+   "env": {
+    "JIRA_BASE_URL": "https://your-jira-instance.com",
+    "JIRA_API_TOKEN": "your-personal-access-token-here",
+    "JIRA_EMAIL": "your-email@your-company.com"
+   }
   }
+ }
 }
 ```
 
@@ -457,8 +457,8 @@ Fájl: `%APPDATA%/Claude/claude_desktop_config.json`
 1. **Indítsd el Claude Desktop-ot**
 
 2. **Ellenőrizd a kapcsolatot:**
-   - Nézd meg a jobb alsó sarokban a 🔌 ikont
-   - Click rá → Látnod kell: **"jira"** server connected
+  - Nézd meg a jobb alsó sarokban a 🔌 ikont
+  - Click rá → Látnod kell: **"jira"** server connected
 
 3. **Kezdj el beszélgetni:**
 
@@ -539,24 +539,24 @@ import asyncio
 from src.server_mcp import get_issue, search_issues, add_comment
 
 async def main():
-    # Get issue
-    issue = await get_issue("KFLUXINFRA-543")
-    print(f"Summary: {issue['summary']}")
-    print(f"Status: {issue['status']}")
+  # Get issue
+  issue = await get_issue("KFLUXINFRA-543")
+  print(f"Summary: {issue['summary']}")
+  print(f"Status: {issue['status']}")
 
-    # Search issues
-    results = await search_issues(
-        jql="project = KFLUXINFRA AND status = Open",
-        max_results=10
-    )
-    print(f"Found {results['total']} issues")
+  # Search issues
+  results = await search_issues(
+    jql="project = KFLUXINFRA AND status = Open",
+    max_results=10
+  )
+  print(f"Found {results['total']} issues")
 
-    # Add comment
-    comment = await add_comment(
-        issue_key="KFLUXINFRA-543",
-        comment_body="Testing Jira MCP Server!"
-    )
-    print(f"Comment added: {comment['comment_id']}")
+  # Add comment
+  comment = await add_comment(
+    issue_key="KFLUXINFRA-543",
+    comment_body="Testing Jira MCP Server!"
+  )
+  print(f"Comment added: {comment['comment_id']}")
 
 asyncio.run(main())
 ```
@@ -564,7 +564,7 @@ asyncio.run(main())
 **Test script futtatása:**
 ```bash
 cd ~/repos/jira-mcp-server
-source ~/.bashrc  # Load env vars
+source ~/.bashrc # Load env vars
 uv run python test_server_direct.py
 ```
 
@@ -576,23 +576,23 @@ uv run python test_server_direct.py
 
 ```
 jira-mcp-server/
-├── main.py                 # Entry point, env validation
+├── main.py         # Entry point, env validation
 ├── src/
-│   ├── server_mcp.py      # 14 MCP tool definitions
-│   └── helpers/
-│       ├── jira_client.py # Async HTTP client (aiohttp + Bearer token)
-│       ├── utils.py       # Utility functions (parsing, JQL, datetime)
-│       └── constants.py   # Configuration constants
+│  ├── server_mcp.py   # 14 MCP tool definitions
+│  └── helpers/
+│    ├── jira_client.py # Async HTTP client (aiohttp + Bearer token)
+│    ├── utils.py    # Utility functions (parsing, JQL, datetime)
+│    └── constants.py  # Configuration constants
 ├── tests/
-│   ├── test_utils.py      # Unit tests
-│   └── test_tools.py      # Tool integration tests
+│  ├── test_utils.py   # Unit tests
+│  └── test_tools.py   # Tool integration tests
 ├── docs/
-│   ├── QUICKSTART.md      # Quick start guide
-│   └── claude_desktop_config.example.json
-├── pyproject.toml         # Project config & dependencies
-├── README.md              # Ez a fájl
-├── CLAUDE.md              # AI development guide
-└── CONTRIBUTING.md        # Contribution guide
+│  ├── QUICKSTART.md   # Quick start guide
+│  └── claude_desktop_config.example.json
+├── pyproject.toml     # Project config & dependencies
+├── README.md       # Ez a fájl
+├── CLAUDE.md       # AI development guide
+└── CONTRIBUTING.md    # Contribution guide
 ```
 
 ### Tesztek futtatása
@@ -631,21 +631,21 @@ uv run mypy src/
 ```python
 @mcp.tool()
 async def your_new_tool(param: str) -> Dict[str, Any]:
-    """
-    Tool description.
+  """
+  Tool description.
 
-    Args:
-        param: Parameter description
+  Args:
+    param: Parameter description
 
-    Returns:
-        Dict: Response structure
-    """
-    try:
-        data = await jira_client.get(f"endpoint/{param}")
-        return {"status": "success", "data": data}
-    except Exception as e:
-        logger.error(f"Error: {e}")
-        return {"error": str(e)}
+  Returns:
+    Dict: Response structure
+  """
+  try:
+    data = await jira_client.get(f"endpoint/{param}")
+    return {"status": "success", "data": data}
+  except Exception as e:
+    logger.error(f"Error: {e}")
+    return {"error": str(e)}
 ```
 
 2. **Adj hozzá helper function-öket `src/helpers/utils.py`-ban** (ha kell)
@@ -691,22 +691,22 @@ Error: 401, message='Unauthorized'
 **Lehetséges okok:**
 
 1. **Token lejárt:**
-   - Generálj új Personal Access Token-t
-   - Red Hat Jira tokens: default 90 nap
+  - Generálj új Personal Access Token-t
+  - Red Hat Jira tokens: default 90 nap
 
 2. **Rossz token formátum:**
-   - Red Hat Jira: Personal Access Token (PAT)
-   - **NEM** Atlassian Cloud API token!
+  - Red Hat Jira: Personal Access Token (PAT)
+  - **NEM** Atlassian Cloud API token!
 
 3. **Token nincs jól beállítva:**
-   ```bash
-   # Ellenőrizd:
-   curl -H "Authorization: Bearer $JIRA_API_TOKEN" \
-        "$JIRA_BASE_URL/rest/api/2/myself"
+  ```bash
+  # Ellenőrizd:
+  curl -H "Authorization: Bearer $JIRA_API_TOKEN" \
+    "$JIRA_BASE_URL/rest/api/2/myself"
 
-   # Ha 401, rossz a token
-   # Ha 200, jó a token, de a kód nem használja jól
-   ```
+  # Ha 401, rossz a token
+  # Ha 200, jó a token, de a kód nem használja jól
+  ```
 
 **Megoldás:**
 - Új token generálás (lásd fent)
@@ -722,34 +722,34 @@ A 🔌 ikon nem mutatja a "jira" server-t.
 **Ellenőrzés:**
 
 1. **Config file helye helyes?**
-   - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
-   - Linux: `~/.config/Claude/claude_desktop_config.json`
+  - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
+  - Linux: `~/.config/Claude/claude_desktop_config.json`
 
 2. **JSON valid?**
-   ```bash
-   cat ~/Library/Application\ Support/Claude/claude_desktop_config.json | jq .
-   ```
+  ```bash
+  cat ~/Library/Application\ Support/Claude/claude_desktop_config.json | jq .
+  ```
 
 3. **Path abszolút és helyes?**
-   ```bash
-   # Helyes:
-   "/Users/mgreczi/repos/jira-mcp-server"
+  ```bash
+  # Helyes:
+  "/path/to/jira-mcp-server"
 
-   # Helytelen:
-   "~/repos/jira-mcp-server"  # ~ not expanded!
-   "./jira-mcp-server"  # relative path!
-   ```
+  # Helytelen:
+  "~/repos/jira-mcp-server" # ~ not expanded!
+  "./jira-mcp-server" # relative path!
+  ```
 
 4. **Restart Claude Desktop** teljesen (Quit + újraindítás)
 
 5. **Nézd meg a logokat:**
-   ```bash
-   # macOS
-   tail -f ~/Library/Logs/Claude/mcp*.log
+  ```bash
+  # macOS
+  tail -f ~/Library/Logs/Claude/mcp*.log
 
-   # Linux
-   tail -f ~/.local/share/Claude/logs/mcp*.log
-   ```
+  # Linux
+  tail -f ~/.local/share/Claude/logs/mcp*.log
+  ```
 
 ---
 
@@ -763,7 +763,7 @@ ModuleNotFoundError: No module named 'src'
 **Megoldás:**
 ```bash
 cd ~/repos/jira-mcp-server
-uv sync  # Telepíti a dependencies-t
+uv sync # Telepíti a dependencies-t
 ```
 
 ---
@@ -776,25 +776,25 @@ Curl-lel működik, de az MCP server 401-et ad.
 **Debug:**
 
 1. **API version különbség:**
-   ```bash
-   # Check which API version works:
-   curl -H "Authorization: Bearer $TOKEN" \
-        "$JIRA_BASE_URL/rest/api/2/myself"  # v2
+  ```bash
+  # Check which API version works:
+  curl -H "Authorization: Bearer $TOKEN" \
+    "$JIRA_BASE_URL/rest/api/2/myself" # v2
 
-   curl -H "Authorization: Bearer $TOKEN" \
-        "$JIRA_BASE_URL/rest/api/3/myself"  # v3
-   ```
+  curl -H "Authorization: Bearer $TOKEN" \
+    "$JIRA_BASE_URL/rest/api/3/myself" # v3
+  ```
 
-   A Jira MCP Server **API v2**-t használ (Red Hat Jira kompatibilitás miatt).
+  A Jira MCP Server **API v2**-t használ (Red Hat Jira kompatibilitás miatt).
 
 2. **Environment var naming:**
-   ```python
-   # A kód ezeket keresi (sorrendben):
-   JIRA_URL vagy JIRA_BASE_URL
-   JIRA_TOKEN vagy JIRA_API_TOKEN
-   ```
+  ```python
+  # A kód ezeket keresi (sorrendben):
+  JIRA_URL vagy JIRA_BASE_URL
+  JIRA_TOKEN vagy JIRA_API_TOKEN
+  ```
 
-   Bizonyosodj meg hogy valamelyik párt beállítottad!
+  Bizonyosodj meg hogy valamelyik párt beállítottad!
 
 ---
 
@@ -804,34 +804,34 @@ Curl-lel működik, de az MCP server 401-et ad.
 
 ```
 ┌─────────────────────────────────────────┐
-│           main.py                       │
-│  • Validates JIRA_URL/JIRA_TOKEN       │
-│  • Imports server_mcp.py               │
-│  • Runs mcp.run() (stdio transport)    │
+│      main.py            │
+│ • Validates JIRA_URL/JIRA_TOKEN    │
+│ • Imports server_mcp.py        │
+│ • Runs mcp.run() (stdio transport)  │
 └──────────────┬──────────────────────────┘
-               │
-               ▼
+        │
+        ▼
 ┌─────────────────────────────────────────┐
-│       src/server_mcp.py                 │
-│  • 14 @mcp.tool() async functions      │
-│  • Error handling per tool             │
-│  • Uses jira_client for API calls      │
+│    src/server_mcp.py         │
+│ • 14 @mcp.tool() async functions   │
+│ • Error handling per tool       │
+│ • Uses jira_client for API calls   │
 └──────────────┬──────────────────────────┘
-               │
-               ▼
+        │
+        ▼
 ┌─────────────────────────────────────────┐
-│     src/helpers/jira_client.py          │
-│  • JiraClient class                     │
-│  • async get/post/put/delete methods   │
-│  • Bearer token authentication         │
-│  • API v2 for Red Hat Jira             │
+│   src/helpers/jira_client.py     │
+│ • JiraClient class           │
+│ • async get/post/put/delete methods  │
+│ • Bearer token authentication     │
+│ • API v2 for Red Hat Jira       │
 └──────────────┬──────────────────────────┘
-               │
-               ▼
+        │
+        ▼
 ┌─────────────────────────────────────────┐
-│       Jira REST API v2                  │
-│  • Red Hat Jira (Data Center/Server)   │
-│  • https://your-jira-instance.com            │
+│    Jira REST API v2         │
+│ • Red Hat Jira (Data Center/Server)  │
+│ • https://your-jira-instance.com      │
 └─────────────────────────────────────────┘
 ```
 
@@ -841,13 +841,13 @@ Curl-lel működik, de az MCP server 401-et ad.
 1. User configures Personal Access Token in Claude Desktop config
 
 2. Claude Desktop launches MCP server with env vars:
-   - JIRA_BASE_URL
-   - JIRA_API_TOKEN
+  - JIRA_BASE_URL
+  - JIRA_API_TOKEN
 
 3. JiraClient.__init__() reads env vars
 
 4. When tool is called:
-   jira_client._get_headers() → {"Authorization": "Bearer {token}"}
+  jira_client._get_headers() → {"Authorization": "Bearer {token}"}
 
 5. aiohttp session sends request with Bearer header
 
@@ -858,32 +858,32 @@ Curl-lel működik, de az MCP server 401-et ad.
 
 ```
 User: "Show me KFLUXINFRA-543"
-   │
-   ▼
+  │
+  ▼
 Claude interprets → Calls get_issue("KFLUXINFRA-543")
-   │
-   ▼
+  │
+  ▼
 @mcp.tool() decorator intercepts
-   │
-   ▼
+  │
+  ▼
 get_issue() async function executes
-   │
-   ▼
+  │
+  ▼
 jira_client.get("issue/KFLUXINFRA-543")
-   │
-   ▼
+  │
+  ▼
 aiohttp GET request with Bearer token
-   │
-   ▼
+  │
+  ▼
 Jira REST API responds (JSON)
-   │
-   ▼
+  │
+  ▼
 Parse response, format nicely
-   │
-   ▼
+  │
+  ▼
 Return Dict[str, Any] to Claude
-   │
-   ▼
+  │
+  ▼
 Claude formats and shows to user
 ```
 
@@ -1022,10 +1022,9 @@ Apache License 2.0 - see [LICENSE](LICENSE) file.
 
 ## 👤 Author
 
-**Miklos Greczi** (your-email@example.com)
+**Your Name** (your-email@example.com)
 
-- GitHub: [@mgreczi](https://github.com/mgreczi)
-- Red Hat Jira: [mgreczi](https://your-jira-instance.com/secure/ViewProfile.jspa?name=mgreczi)
+- GitHub: [@your-username](https://github.com/your-username)
 
 ---
 
@@ -1033,7 +1032,6 @@ Apache License 2.0 - see [LICENSE](LICENSE) file.
 
 - **MCP Protocol** - Anthropic
 - **Claude** - AI assistant
-- **Red Hat** - Jira infrastructure
 - **Konflux Team** - Testing and feedback
 
 ---
@@ -1043,10 +1041,6 @@ Apache License 2.0 - see [LICENSE](LICENSE) file.
 **Issues:**
 - Open GitHub issue
 - Contact: your-email@example.com
-
-**Red Hat Internal:**
-- Slack: `#konflux-infra` channel
-- Email: your-email@example.com
 
 ---
 

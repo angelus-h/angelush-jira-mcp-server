@@ -56,7 +56,7 @@ Model Context Protocol (MCP) server that provides 14 specialized tools for Jira 
 
 Instead of clicking around in your browser, you simply write to Claude:
 - *"Show me my open Jira issues"*
-- *"Add a comment to KFLUXINFRA-543 saying 'Fixed in PR #123'"*
+- *"Add a comment to PROJ-123 saying 'Fixed in PR #123'"*
 - *"Create a bug in project ABC with high priority"*
 
 Claude automatically calls the appropriate MCP tool and returns the result.
@@ -97,7 +97,7 @@ Get detailed information about a Jira issue.
 
 **Example:**
 ```
-"Show me details for KFLUXINFRA-543"
+"Show me details for PROJ-123"
 ```
 
 **Returns:**
@@ -130,11 +130,11 @@ Create a new Jira issue.
 
 **Example:**
 ```
-"Create a bug in project KFLUXINFRA with summary 'Login page broken' and priority High"
+"Create a bug in project MYPROJECT with summary 'Login page broken' and priority High"
 ```
 
 **Parameters:**
-- `project_key` - Project code (e.g., KFLUXINFRA)
+- `project_key` - Project code (e.g., MYPROJECT)
 - `summary` - Issue title
 - `issue_type` - Task, Bug, Story, Epic
 - `description` (optional) - Detailed description
@@ -143,7 +143,7 @@ Create a new Jira issue.
 - `labels` (optional) - List of labels
 
 **Returns:**
-- Created issue key (e.g., KFLUXINFRA-3045)
+- Created issue key (e.g., PROJ-234)
 - Issue ID
 - Direct URL
 
@@ -173,7 +173,7 @@ Get all comments on an issue.
 
 **Example:**
 ```
-"Show me all comments on KFLUXINFRA-2992"
+"Show me all comments on PROJ-456"
 ```
 
 **Returns:**
@@ -190,7 +190,7 @@ Add a new comment to an issue.
 
 **Example:**
 ```
-"Add comment to KFLUXINFRA-543: 'Fixed in PR #456, deployed to staging'"
+"Add comment to PROJ-123: 'Fixed in PR #456, deployed to staging'"
 ```
 
 **Returns:**
@@ -277,25 +277,6 @@ Get child issues of an Epic.
 ```
 "Show all issues in epic EPIC-123"
 ```
-
----
-
-### 📁 Project Info (1 tool)
-
-#### 12. `get_project_info(project_key: str)`
-Get project details.
-
-**Example:**
-```
-"Get info about project KFLUXINFRA"
-```
-
-**Returns:**
-- Project name, key
-- Lead person
-- Project type
-- Description
-- Avatar URL
 
 ---
 
@@ -466,16 +447,16 @@ File: `%APPDATA%/Claude/claude_desktop_config.json`
 
 **Issue Information:**
 ```
-Show me details for KFLUXINFRA-543
+Show me details for PROJ-123
 ```
 
 ```
-Get info about KFLUXINFRA-2992
+Get info about PROJ-456
 ```
 
 **Search:**
 ```
-Search for all bugs in project KFLUXINFRA with status Open
+Search for all bugs in project MYPROJECT with status Open
 ```
 
 ```
@@ -493,16 +474,16 @@ What issues do I have in status "In Progress"?
 
 **Comments:**
 ```
-Show me all comments on KFLUXINFRA-543
+Show me all comments on PROJ-123
 ```
 
 ```
-Add a comment to KFLUXINFRA-2992 saying "Work completed, ready for review"
+Add a comment to PROJ-456 saying "Work completed, ready for review"
 ```
 
 **Issue Creation:**
 ```
-Create a bug in project KFLUXINFRA with summary "Login page returns 500 error" and priority High
+Create a bug in project MYPROJECT with summary "Login page returns 500 error" and priority High
 ```
 
 **Workflow:**
@@ -511,7 +492,7 @@ What transitions are available for TASK-456?
 ```
 
 ```
-Move KFLUXINFRA-543 to Done status
+Move PROJ-123 to Done status
 ```
 
 **Sprint & Epic:**
@@ -520,12 +501,12 @@ Show me all issues in Sprint 308
 ```
 
 ```
-Get all issues in epic KFLUXINFRA-2756
+Get all issues in epic PROJ-789
 ```
 
 **Project Info:**
 ```
-Get information about project KFLUXINFRA
+Get information about project MYPROJECT
 ```
 
 ---
@@ -540,20 +521,20 @@ from src.server_mcp import get_issue, search_issues, add_comment
 
 async def main():
   # Get issue
-  issue = await get_issue("KFLUXINFRA-543")
+  issue = await get_issue("PROJ-123")
   print(f"Summary: {issue['summary']}")
   print(f"Status: {issue['status']}")
 
   # Search issues
   results = await search_issues(
-    jql="project = KFLUXINFRA AND status = Open",
+    jql="project = MYPROJECT AND status = Open",
     max_results=10
   )
   print(f"Found {results['total']} issues")
 
   # Add comment
   comment = await add_comment(
-    issue_key="KFLUXINFRA-543",
+    issue_key="PROJ-123",
     comment_body="Testing Jira MCP Server!"
   )
   print(f"Comment added: {comment['comment_id']}")
@@ -857,10 +838,10 @@ Curl-lel működik, de az MCP server 401-et ad.
 ### Tool Execution Flow
 
 ```
-User: "Show me KFLUXINFRA-543"
+User: "Show me PROJ-123"
   │
   ▼
-Claude interprets → Calls get_issue("KFLUXINFRA-543")
+Claude interprets → Calls get_issue("PROJ-123")
   │
   ▼
 @mcp.tool() decorator intercepts
@@ -869,7 +850,7 @@ Claude interprets → Calls get_issue("KFLUXINFRA-543")
 get_issue() async function executes
   │
   ▼
-jira_client.get("issue/KFLUXINFRA-543")
+jira_client.get("issue/PROJ-123")
   │
   ▼
 aiohttp GET request with Bearer token
@@ -913,11 +894,11 @@ Show me my Jira issues that were updated in the last 24 hours
 
 **Claude query:**
 ```
-Search for all unassigned bugs in project KFLUXINFRA with priority High or Critical
+Search for all unassigned bugs in project MYPROJECT with priority High or Critical
 ```
 
 **What it does:**
-- JQL: `project = KFLUXINFRA AND assignee is EMPTY AND issuetype = Bug AND priority IN (High, Critical)`
+- JQL: `project = MYPROJECT AND assignee is EMPTY AND issuetype = Bug AND priority IN (High, Critical)`
 - List of bugs for prioritization
 
 ---
@@ -928,7 +909,7 @@ Search for all unassigned bugs in project KFLUXINFRA with priority High or Criti
 
 **Claude query:**
 ```
-Add comment to KFLUXINFRA-2992: "PR #456 merged to main, deployed to staging. Ready for testing."
+Add comment to PROJ-456: "PR #456 merged to main, deployed to staging. Ready for testing."
 Then move it to "Ready for QA" status.
 ```
 
@@ -945,7 +926,7 @@ Then move it to "Ready for QA" status.
 
 **Claude query:**
 ```
-Create a critical bug in project KFLUXINFRA:
+Create a critical bug in project MYPROJECT:
 Summary: "API returns 500 error on /users endpoint"
 Description: "When calling GET /api/v1/users with invalid token, server returns 500 instead of 401. Stack trace in logs."
 Assign to me.
@@ -964,7 +945,7 @@ Assign to me.
 
 **Claude query:**
 ```
-Show me all issues in epic KFLUXINFRA-2756 and tell me how many are done vs in progress
+Show me all issues in epic PROJ-789 and tell me how many are done vs in progress
 ```
 
 **What it does:**
@@ -980,23 +961,13 @@ Show me all issues in epic KFLUXINFRA-2756 and tell me how many are done vs in p
 
 **Claude query:**
 ```
-Search for all issues in project KFLUXINFRA that were closed in the last week, group by assignee
+Search for all issues in project MYPROJECT that were closed in the last week, group by assignee
 ```
 
 **What it does:**
-- JQL: `project = KFLUXINFRA AND status = Closed AND resolved >= -1w`
+- JQL: `project = MYPROJECT AND status = Closed AND resolved >= -1w`
 - Group by assignee
 - Summary table
-
----
-
-## 📚 Additional Documentation
-
-- **[QUICKSTART.md](docs/QUICKSTART.md)** - 5-minute quick setup
-- **[CLAUDE.md](CLAUDE.md)** - AI development guide
-- **[CONTRIBUTING.md](CONTRIBUTING.md)** - Contribution guide
-- **[Jira REST API Docs](https://docs.atlassian.com/software/jira/docs/api/REST/latest/)** - Official Jira API
-- **[MCP Specification](https://modelcontextprotocol.io/)** - MCP protocol docs
 
 ---
 
@@ -1009,12 +980,6 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 ## 📄 License
 
 Apache License 2.0 - see [LICENSE](LICENSE) file.
-
----
-
-## 📮 Support
-
-Open a GitHub issue if you encounter problems.
 
 ---
 

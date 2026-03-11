@@ -1,8 +1,8 @@
 # Jira MCP Server
 
-**AI-powered Jira automation és natural language interface a Jira Issue Tracker-hez**
+**AI-powered Jira automation and natural language interface for Jira Issue Tracker**
 
-Model Context Protocol (MCP) server, amely 14 speciális tool-t biztosít Jira integrációhoz. Lehetővé teszi AI asszisztensek (pl. Claude) számára, hogy természetes nyelvvel kezeljék a Jira jegyeket, kommenteket, workflow-kat és projekteket.
+Model Context Protocol (MCP) server that provides 14 specialized tools for Jira integration. Enables AI assistants (e.g., Claude) to manage Jira issues, comments, workflows, and projects using natural language.
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.10%2B-blue)](https://www.python.org/downloads/)
@@ -10,60 +10,60 @@ Model Context Protocol (MCP) server, amely 14 speciális tool-t biztosít Jira i
 
 ---
 
-## 📋 Tartalomjegyzék
+## 📋 Table of Contents
 
-- [Mi az az MCP (Model Context Protocol)?](#mi-az-az-mcp-model-context-protocol)
-- [Jellemzők](#jellemzők)
-- [14 MCP Tool](#14-mcp-tool)
-- [Telepítés](#telepítés)
-- [Konfiguráció](#konfiguráció)
- - [Red Hat Jira Personal Access Token](#red-hat-jira-personal-access-token)
+- [What is MCP (Model Context Protocol)?](#what-is-mcp-model-context-protocol)
+- [Features](#features)
+- [14 MCP Tools](#14-mcp-tools)
+- [Installation](#installation)
+- [Configuration](#configuration)
+ - [Jira Personal Access Token](#red-hat-jira-personal-access-token)
  - [Claude Desktop Setup](#claude-desktop-setup)
-- [Használat](#használat)
+- [Usage](#usage)
  - [Példa lekérdezések](#példa-lekérdezések)
  - [Tool dokumentáció](#tool-dokumentáció)
-- [Fejlesztés](#fejlesztés)
+- [Development](#development)
 - [Troubleshooting](#troubleshooting)
-- [Architektúra](#architektúra)
-- [Példa Use Case-ek](#példa-use-case-ek)
+- [Architecture](#architecture)
+- [Example Use Cases](#example-use-cases)
 
 ---
 
-## 🤔 Mi az az MCP (Model Context Protocol)?
+## 🤔 What is MCP (Model Context Protocol)?
 
-Az **MCP (Model Context Protocol)** egy nyílt protokoll, amely lehetővé teszi AI alkalmazások számára, hogy külső rendszerekkel kommunikáljanak. Gondolj rá úgy, mint egy **"plugin rendszer AI-oknak"**.
+**MCP (Model Context Protocol)** is an open protocol that enables AI applications to communicate with external systems. Think of it as a **"plugin system for AI"**.
 
-### Hogyan működik?
+### How does it work?
 
 ```
 ┌─────────────────┐
-│ Claude Desktop │ ← Te természetes nyelven kommunikálsz
+│ Claude Desktop │ ← You communicate in natural language
 └────────┬────────┘
      │ MCP Protocol
      │
 ┌────────▼────────────────┐
-│  Jira MCP Server    │ ← 14 tool Jira műveletekhez
-│  (ez a projekt)    │
+│  Jira MCP Server    │ ← 14 tools for Jira operations
+│  (this project)    │
 └────────┬────────────────┘
      │ HTTP (Bearer Token)
      │
 ┌────────▼────────┐
-│ Jira REST API │ ← Red Hat Jira / Jira Data Center
+│ Jira REST API │ ← Jira / Jira Data Center
 └─────────────────┘
 ```
 
-**Mit jelent ez a gyakorlatban?**
+**What does this mean in practice?**
 
-Ahelyett, hogy a böngészőben kattintgatnál, egyszerűen írsz Claude-nak:
+Instead of clicking around in your browser, you simply write to Claude:
 - *"Show me my open Jira issues"*
 - *"Add a comment to KFLUXINFRA-543 saying 'Fixed in PR #123'"*
 - *"Create a bug in project ABC with high priority"*
 
-Claude automatikusan meghívja a megfelelő MCP tool-t, és visszaadja az eredményt.
+Claude automatically calls the appropriate MCP tool and returns the result.
 
 ---
 
-## ✨ Jellemzők
+## ✨ Features
 
 ### 🔧 14 Specialized Tools
 - **Issue Management**: get, create, update, search
@@ -72,53 +72,53 @@ Claude automatikusan meghívja a megfelelő MCP tool-t, és visszaadja az eredm�
 - **Quick Queries**: my issues, sprint issues, epic issues
 - **Project Info**: project details
 
-### 🚀 Technikai előnyök
-- ✅ **Async design** - aiohttp-based, gyors API hívások
-- ✅ **Red Hat Jira kompatibilis** - Bearer token authentication
-- ✅ **Type safe** - Teljes Python type hints
-- ✅ **Error handling** - Strukturált error responses
+### 🚀 Technical Advantages
+- ✅ **Async design** - aiohttp-based, fast API calls
+- ✅ **Jira compatible** - Bearer token authentication
+- ✅ **Type safe** - Full Python type hints
+- ✅ **Error handling** - Structured error responses
 - ✅ **Well documented** - README, QUICKSTART, CLAUDE.md
 - ✅ **Testing ready** - pytest framework
 - ✅ **Production ready** - Logging, validation
 
-### 🔐 Biztonság
-- Bearer token authentication (Red Hat Jira Personal Access Token)
-- Környezeti változók a credentials-hez
+### 🔐 Security
+- Bearer token authentication (Jira Personal Access Token)
+- Environment variables for credentials
 - Read-only default (write operations explicit)
 
 ---
 
-## 🛠️ 14 MCP Tool
+## 🛠️ 14 MCP Tools
 
-### 📊 Issue Management (4 tool)
+### 📊 Issue Management (4 tools)
 
 #### 1. `get_issue(issue_key: str)`
-Részletes információk egy Jira jegyről.
+Get detailed information about a Jira issue.
 
-**Példa:**
+**Example:**
 ```
 "Show me details for KFLUXINFRA-543"
 ```
 
-**Visszaadja:**
+**Returns:**
 - Summary, Status, Assignee, Reporter
 - Description (parsed from Jira format)
 - Created/Updated timestamps
 - Priority, Labels, Components
-- URL a Jira-ban
+- URL in Jira
 
 ---
 
 #### 2. `search_issues(jql: str, max_results: int = 50)`
-JQL (Jira Query Language) alapú keresés.
+Search based on JQL (Jira Query Language).
 
-**Példa:**
+**Example:**
 ```
 "Search for all bugs assigned to me with status Open"
 → JQL: assignee = currentUser() AND issuetype = Bug AND status = Open
 ```
 
-**Visszaadja:**
+**Returns:**
 - Total count
 - List of matching issues (key, summary, status, assignee)
 - Pagination support
@@ -126,38 +126,38 @@ JQL (Jira Query Language) alapú keresés.
 ---
 
 #### 3. `create_issue(project_key, summary, issue_type, ...)`
-Új Jira jegy létrehozása.
+Create a new Jira issue.
 
-**Példa:**
+**Example:**
 ```
 "Create a bug in project KFLUXINFRA with summary 'Login page broken' and priority High"
 ```
 
-**Paraméterek:**
-- `project_key` - Projekt kód (pl. KFLUXINFRA)
-- `summary` - Jegy címe
+**Parameters:**
+- `project_key` - Project code (e.g., KFLUXINFRA)
+- `summary` - Issue title
 - `issue_type` - Task, Bug, Story, Epic
-- `description` (optional) - Részletes leírás
-- `assignee` (optional) - Kinek assign-olva
+- `description` (optional) - Detailed description
+- `assignee` (optional) - Assign to whom
 - `priority` (optional) - Blocker, Critical, High, Medium, Low
-- `labels` (optional) - Lista label-ekből
+- `labels` (optional) - List of labels
 
-**Visszaadja:**
-- Created issue key (pl. KFLUXINFRA-3045)
+**Returns:**
+- Created issue key (e.g., KFLUXINFRA-3045)
 - Issue ID
 - Direct URL
 
 ---
 
 #### 4. `update_issue(issue_key, summary, description, ...)`
-Meglévő jegy módosítása.
+Modify an existing issue.
 
-**Példa:**
+**Example:**
 ```
 "Update TASK-123 to set priority to Critical"
 ```
 
-**Módosítható mezők:**
+**Modifiable fields:**
 - Summary
 - Description
 - Assignee
@@ -166,17 +166,17 @@ Meglévő jegy módosítása.
 
 ---
 
-### 💬 Comments (2 tool)
+### 💬 Comments (2 tools)
 
 #### 5. `get_issue_comments(issue_key: str)`
-Egy jegy összes kommentjének lekérése.
+Get all comments on an issue.
 
-**Példa:**
+**Example:**
 ```
 "Show me all comments on KFLUXINFRA-2992"
 ```
 
-**Visszaadja:**
+**Returns:**
 - Total comment count
 - List of comments:
  - Author name
@@ -186,14 +186,14 @@ Egy jegy összes kommentjének lekérése.
 ---
 
 #### 6. `add_comment(issue_key: str, comment_body: str)`
-Új komment hozzáadása egy jegyhez.
+Add a new comment to an issue.
 
-**Példa:**
+**Example:**
 ```
 "Add comment to KFLUXINFRA-543: 'Fixed in PR #456, deployed to staging'"
 ```
 
-**Visszaadja:**
+**Returns:**
 - Comment ID
 - Created timestamp
 - Author
@@ -201,17 +201,17 @@ Egy jegy összes kommentjének lekérése.
 
 ---
 
-### 🔄 Workflow (2 tool)
+### 🔄 Workflow (2 tools)
 
 #### 7. `get_issue_transitions(issue_key: str)`
-Egy jegyhez elérhető állapotváltások lekérése.
+Get available status transitions for an issue.
 
-**Példa:**
+**Example:**
 ```
 "What transitions are available for TASK-456?"
 ```
 
-**Visszaadja:**
+**Returns:**
 ```json
 {
  "transitions": [
@@ -225,55 +225,55 @@ Egy jegyhez elérhető állapotváltások lekérése.
 ---
 
 #### 8. `transition_issue(issue_key, transition_id, comment)`
-Jegy állapotának megváltoztatása.
+Change an issue's status.
 
-**Példa:**
+**Example:**
 ```
 "Move TASK-456 to Done status with comment 'Completed and tested'"
 ```
 
-**Visszaadja:**
+**Returns:**
 - New status
 - Transition ID used
 - Success confirmation
 
 ---
 
-### ⚡ Quick Queries (3 tool)
+### ⚡ Quick Queries (3 tools)
 
 #### 9. `get_my_issues(status: str = None)`
-Neked assigned jegyek lekérése.
+Get issues assigned to you.
 
-**Példa:**
+**Example:**
 ```
 "Show my open issues"
 → Calls: get_my_issues(status="Open")
 ```
 
-**Visszaadja:**
+**Returns:**
 - Total count
 - List of your issues (key, summary, status, priority, updated)
 
 ---
 
 #### 10. `get_sprint_issues(sprint_id: str)`
-Egy sprint összes jegyének lekérése.
+Get all issues in a sprint.
 
-**Példa:**
+**Example:**
 ```
 "Show me all issues in Sprint 42"
 ```
 
-**Visszaadja:**
+**Returns:**
 - Issues in sprint (ranked order)
 - Status distribution
 
 ---
 
 #### 11. `get_epic_issues(epic_key: str)`
-Egy Epic child issue-inak lekérése.
+Get child issues of an Epic.
 
-**Példa:**
+**Example:**
 ```
 "Show all issues in epic EPIC-123"
 ```
@@ -283,14 +283,14 @@ Egy Epic child issue-inak lekérése.
 ### 📁 Project Info (1 tool)
 
 #### 12. `get_project_info(project_key: str)`
-Projekt részleteinek lekérése.
+Get project details.
 
-**Példa:**
+**Example:**
 ```
 "Get info about project KFLUXINFRA"
 ```
 
-**Visszaadja:**
+**Returns:**
 - Project name, key
 - Lead person
 - Project type
@@ -299,30 +299,30 @@ Projekt részleteinek lekérése.
 
 ---
 
-## 📥 Telepítés
+## 📥 Installation
 
-### Előfeltételek
+### Prerequisites
 
 - **Python 3.10+**
-- **[uv](https://docs.astral.sh/uv/)** (ajánlott) vagy pip
-- **Red Hat Jira account** Personal Access Token-nel
+- **[uv](https://docs.astral.sh/uv/)** (recommended) or pip
+- **Jira account** with Personal Access Token
 
-### 1. Repository klónozása
+### 1. Clone Repository
 
 ```bash
 cd ~/repos
-git clone https://github.com/your-username/jira-mcp-server.git
+git clone https://github.com/angelus-h/jira-mcp-server.git
 cd jira-mcp-server
 ```
 
-### 2. Dependencies telepítése
+### 2. Install Dependencies
 
-**uv-val (ajánlott):**
+**With uv (recommended):**
 ```bash
 uv sync
 ```
 
-**pip-pel:**
+**With pip:**
 ```bash
 python -m venv venv
 source venv/bin/activate # Windows: venv\Scripts\activate
@@ -331,46 +331,46 @@ pip install -e .
 
 ---
 
-## ⚙️ Konfiguráció
+## ⚙️ Configuration
 
-### Red Hat Jira Personal Access Token
+### Jira Personal Access Token
 
-Red Hat Jira (Jira Data Center/Server) **Personal Access Token (PAT)** használ, nem Atlassian Cloud API token-t!
+Jira (Jira Data Center/Server) **Personal Access Token (PAT)** uses **Personal Access Token (PAT)**, not Atlassian Cloud API token!
 
-#### Token generálás lépései:
+#### Token Generation Steps:
 
-1. **Belépés Jira-ba:**
+1. **Log into Jira:**
   ```
   https://your-jira-instance.com
   ```
 
-2. **Profile megnyitása:**
+2. **Open Profile:**
   ```
-  Jobb felső sarok → Profile → Personal Access Tokens
+  Top right corner → Profile → Personal Access Tokens
   ```
 
-3. **Token létrehozása:**
-  - Kattints: **"Create token"**
+3. **Create Token:**
+  - Click: **"Create token"**
   - Token name: `Jira MCP Server`
-  - Expiry: `90 days` (vagy hosszabb)
+  - Expiry: `90 days` (or longer)
   - Click: **"Create"**
 
-4. **Token mentése:**
+4. **Save Token:**
   ```bash
-  # FONTOS: Csak egyszer látod, másold ki azonnal!
+  # IMPORTANT: You'll only see it once, copy immediately!
   export JIRA_API_TOKEN="your-token-here"
   ```
 
-#### Environment változók beállítása:
+#### Setting Environment Variables:
 
-**Temporary (jelenlegi shell):**
+**Temporary (current shell):**
 ```bash
 export JIRA_BASE_URL="https://your-jira-instance.com"
 export JIRA_API_TOKEN="your-token-here"
-export JIRA_EMAIL="your-email@your-company.com" # Optional, de ajánlott
+export JIRA_EMAIL="your-email@your-company.com" # Optional, but recommended
 ```
 
-**Permanent (~/.bashrc vagy ~/.zshrc):**
+**Permanent (~/.bashrc or ~/.zshrc):**
 ```bash
 echo 'export JIRA_BASE_URL="https://your-jira-instance.com"' >> ~/.bashrc
 echo 'export JIRA_API_TOKEN="your-token-here"' >> ~/.bashrc
@@ -378,7 +378,7 @@ echo 'export JIRA_EMAIL="your-email@your-company.com"' >> ~/.bashrc
 source ~/.bashrc
 ```
 
-**Vagy .env file (project root):**
+**Or .env file (project root):**
 ```bash
 cp .env.example .env
 # Edit .env with your credentials
@@ -388,9 +388,9 @@ cp .env.example .env
 
 ### Claude Desktop Setup
 
-#### macOS konfiguráció
+#### macOS Configuration
 
-Fájl: `~/Library/Application Support/Claude/claude_desktop_config.json`
+File: `~/Library/Application Support/Claude/claude_desktop_config.json`
 
 ```json
 {
@@ -414,9 +414,9 @@ Fájl: `~/Library/Application Support/Claude/claude_desktop_config.json`
 }
 ```
 
-#### Linux konfiguráció
+#### Linux Configuration
 
-Fájl: `~/.config/Claude/claude_desktop_config.json`
+File: `~/.config/Claude/claude_desktop_config.json`
 
 ```json
 {
@@ -440,31 +440,31 @@ Fájl: `~/.config/Claude/claude_desktop_config.json`
 }
 ```
 
-#### Windows konfiguráció
+#### Windows Configuration
 
-Fájl: `%APPDATA%/Claude/claude_desktop_config.json`
+File: `%APPDATA%/Claude/claude_desktop_config.json`
 
-**FONTOS:**
-- Cseréld ki `/home/your-username/repos/jira-mcp-server`-t a **valódi abszolút path**-ra!
-- A token-t **soha ne commitold** git-be!
+**IMPORTANT:**
+- Replace `/home/your-username/repos/jira-mcp-server` with the **actual absolute path**!
+- **Never commit** the token to git!
 
 ---
 
-## 🚀 Használat
+## 🚀 Usage
 
 ### Claude Desktop-ban
 
-1. **Indítsd el Claude Desktop-ot**
+1. **Launch Claude Desktop**
 
-2. **Ellenőrizd a kapcsolatot:**
-  - Nézd meg a jobb alsó sarokban a 🔌 ikont
+2. **Check Connection:**
+  - Look for the 🔌 icon in the bottom right corner
   - Click rá → Látnod kell: **"jira"** server connected
 
-3. **Kezdj el beszélgetni:**
+3. **Start Chatting:**
 
 #### Példa lekérdezések:
 
-**Issue információk:**
+**Issue Information:**
 ```
 Show me details for KFLUXINFRA-543
 ```
@@ -473,7 +473,7 @@ Show me details for KFLUXINFRA-543
 Get info about KFLUXINFRA-2992
 ```
 
-**Keresés:**
+**Search:**
 ```
 Search for all bugs in project KFLUXINFRA with status Open
 ```
@@ -482,7 +482,7 @@ Search for all bugs in project KFLUXINFRA with status Open
 Find all issues assigned to me that were updated in the last week
 ```
 
-**Saját jegyek:**
+**My Issues:**
 ```
 Show my open Jira issues
 ```
@@ -491,7 +491,7 @@ Show my open Jira issues
 What issues do I have in status "In Progress"?
 ```
 
-**Kommentek:**
+**Comments:**
 ```
 Show me all comments on KFLUXINFRA-543
 ```
@@ -500,7 +500,7 @@ Show me all comments on KFLUXINFRA-543
 Add a comment to KFLUXINFRA-2992 saying "Work completed, ready for review"
 ```
 
-**Issue létrehozás:**
+**Issue Creation:**
 ```
 Create a bug in project KFLUXINFRA with summary "Login page returns 500 error" and priority High
 ```
@@ -523,16 +523,16 @@ Show me all issues in Sprint 308
 Get all issues in epic KFLUXINFRA-2756
 ```
 
-**Project info:**
+**Project Info:**
 ```
 Get information about project KFLUXINFRA
 ```
 
 ---
 
-### Direkt Python használat (development/testing)
+### Direct Python Usage (development/testing)
 
-Ha közvetlenül Python-ból akarod hívni (MCP nélkül):
+If you want to call directly from Python (without MCP):
 
 ```python
 import asyncio
@@ -561,7 +561,7 @@ async def main():
 asyncio.run(main())
 ```
 
-**Test script futtatása:**
+**Running test script:**
 ```bash
 cd ~/repos/jira-mcp-server
 source ~/.bashrc # Load env vars
@@ -570,9 +570,9 @@ uv run python test_server_direct.py
 
 ---
 
-## 🧪 Fejlesztés
+## 🧪 Development
 
-### Project struktúra
+### Project Structure
 
 ```
 jira-mcp-server/
@@ -590,12 +590,12 @@ jira-mcp-server/
 │  ├── QUICKSTART.md   # Quick start guide
 │  └── claude_desktop_config.example.json
 ├── pyproject.toml     # Project config & dependencies
-├── README.md       # Ez a fájl
+├── README.md       # This file
 ├── CLAUDE.md       # AI development guide
 └── CONTRIBUTING.md    # Contribution guide
 ```
 
-### Tesztek futtatása
+### Running Tests
 
 ```bash
 # All tests
@@ -611,7 +611,7 @@ uv run pytest tests/test_utils.py
 uv run pytest -v
 ```
 
-### Code quality
+### Code Quality
 
 ```bash
 # Format code
@@ -624,9 +624,9 @@ uv run ruff check .
 uv run mypy src/
 ```
 
-### Új tool hozzáadása
+### Adding a New Tool
 
-1. **Definiáld a tool-t `src/server_mcp.py`-ban:**
+1. **Define the tool in `src/server_mcp.py`:**
 
 ```python
 @mcp.tool()
@@ -648,11 +648,11 @@ async def your_new_tool(param: str) -> Dict[str, Any]:
     return {"error": str(e)}
 ```
 
-2. **Adj hozzá helper function-öket `src/helpers/utils.py`-ban** (ha kell)
+2. **Add helper functions in `src/helpers/utils.py`** (if needed)
 
-3. **Írj tesztet `tests/test_tools.py`-ban**
+3. **Write tests in `tests/test_tools.py`**
 
-4. **Frissítsd a README-t** (ezt a fájlt)
+4. **Update the README** (this file)
 
 ---
 
@@ -660,18 +660,18 @@ async def your_new_tool(param: str) -> Dict[str, Any]:
 
 ### "Missing environment variables"
 
-**Probléma:**
+**Problem:**
 ```
 ValueError: Missing Jira credentials in environment variables
 ```
 
-**Megoldás:**
+**Solution:**
 ```bash
-# Ellenőrizd hogy be vannak-e állítva:
+# Check if they're set:
 echo $JIRA_BASE_URL
 echo $JIRA_API_TOKEN
 
-# Ha üresek, állítsd be:
+# If empty, set them:
 export JIRA_BASE_URL="https://your-jira-instance.com"
 export JIRA_API_TOKEN="your-token"
 
@@ -683,45 +683,45 @@ source ~/.bashrc
 
 ### "401 Unauthorized"
 
-**Probléma:**
+**Problem:**
 ```
 Error: 401, message='Unauthorized'
 ```
 
 **Lehetséges okok:**
 
-1. **Token lejárt:**
-  - Generálj új Personal Access Token-t
-  - Red Hat Jira tokens: default 90 nap
+1. **Token expired:**
+  - Generate new Personal Access Token
+  - Jira tokens: default 90 days
 
-2. **Rossz token formátum:**
-  - Red Hat Jira: Personal Access Token (PAT)
-  - **NEM** Atlassian Cloud API token!
+2. **Wrong token format:**
+  - Jira: Personal Access Token (PAT)
+  - **NOT** Atlassian Cloud API token!
 
-3. **Token nincs jól beállítva:**
+3. **Token not set correctly:**
   ```bash
-  # Ellenőrizd:
+  # Check:
   curl -H "Authorization: Bearer $JIRA_API_TOKEN" \
     "$JIRA_BASE_URL/rest/api/2/myself"
 
-  # Ha 401, rossz a token
-  # Ha 200, jó a token, de a kód nem használja jól
+  # If 401, bad token
+  # If 200, good token, but code isn't using it correctly
   ```
 
-**Megoldás:**
-- Új token generálás (lásd fent)
-- Token frissítése environment-ben
+**Solution:**
+- Generate new token (see above)
+- Update token in environment
 
 ---
 
-### "Claude Desktop nem látja a server-t"
+### "Claude Desktop doesn't see the server"
 
-**Probléma:**
-A 🔌 ikon nem mutatja a "jira" server-t.
+**Problem:**
+The 🔌 icon doesn't show the "jira" server.
 
 **Ellenőrzés:**
 
-1. **Config file helye helyes?**
+1. **Config file location correct?**
   - macOS: `~/Library/Application Support/Claude/claude_desktop_config.json`
   - Linux: `~/.config/Claude/claude_desktop_config.json`
 
@@ -730,19 +730,19 @@ A 🔌 ikon nem mutatja a "jira" server-t.
   cat ~/Library/Application\ Support/Claude/claude_desktop_config.json | jq .
   ```
 
-3. **Path abszolút és helyes?**
+3. **Path absolute and correct?**
   ```bash
-  # Helyes:
+  # Correct:
   "/path/to/jira-mcp-server"
 
-  # Helytelen:
+  # Incorrect:
   "~/repos/jira-mcp-server" # ~ not expanded!
   "./jira-mcp-server" # relative path!
   ```
 
-4. **Restart Claude Desktop** teljesen (Quit + újraindítás)
+4. **Restart Claude Desktop** completely (Quit + relaunch)
 
-5. **Nézd meg a logokat:**
+5. **Check the logs:**
   ```bash
   # macOS
   tail -f ~/Library/Logs/Claude/mcp*.log
@@ -755,27 +755,27 @@ A 🔌 ikon nem mutatja a "jira" server-t.
 
 ### "Cannot import module 'src.server_mcp'"
 
-**Probléma:**
+**Problem:**
 ```
 ModuleNotFoundError: No module named 'src'
 ```
 
-**Megoldás:**
+**Solution:**
 ```bash
 cd ~/repos/jira-mcp-server
-uv sync # Telepíti a dependencies-t
+uv sync # Installs dependencies
 ```
 
 ---
 
 ### "Token works in curl but not in MCP server"
 
-**Probléma:**
+**Problem:**
 Curl-lel működik, de az MCP server 401-et ad.
 
 **Debug:**
 
-1. **API version különbség:**
+1. **API version difference:**
   ```bash
   # Check which API version works:
   curl -H "Authorization: Bearer $TOKEN" \
@@ -785,20 +785,20 @@ Curl-lel működik, de az MCP server 401-et ad.
     "$JIRA_BASE_URL/rest/api/3/myself" # v3
   ```
 
-  A Jira MCP Server **API v2**-t használ (Red Hat Jira kompatibilitás miatt).
+  Jira MCP Server uses **API v2** (for Jira compatibility).
 
 2. **Environment var naming:**
   ```python
-  # A kód ezeket keresi (sorrendben):
-  JIRA_URL vagy JIRA_BASE_URL
-  JIRA_TOKEN vagy JIRA_API_TOKEN
+  # The code looks for these (in order):
+  JIRA_URL or JIRA_BASE_URL
+  JIRA_TOKEN or JIRA_API_TOKEN
   ```
 
-  Bizonyosodj meg hogy valamelyik párt beállítottad!
+  Make sure you've set one of each pair!
 
 ---
 
-## 🏗️ Architektúra
+## 🏗️ Architecture
 
 ### High-Level Design
 
@@ -824,13 +824,13 @@ Curl-lel működik, de az MCP server 401-et ad.
 │ • JiraClient class           │
 │ • async get/post/put/delete methods  │
 │ • Bearer token authentication     │
-│ • API v2 for Red Hat Jira       │
+│ • API v2 for Jira       │
 └──────────────┬──────────────────────────┘
         │
         ▼
 ┌─────────────────────────────────────────┐
 │    Jira REST API v2         │
-│ • Red Hat Jira (Data Center/Server)  │
+│ • Jira (Data Center/Server)  │
 │ • https://your-jira-instance.com      │
 └─────────────────────────────────────────┘
 ```
@@ -851,7 +851,7 @@ Curl-lel működik, de az MCP server 401-et ad.
 
 5. aiohttp session sends request with Bearer header
 
-6. Red Hat Jira validates token and returns response
+6. Jira validates token and returns response
 ```
 
 ### Tool Execution Flow
@@ -889,42 +889,42 @@ Claude formats and shows to user
 
 ---
 
-## 💡 Példa Use Case-ek
+## 💡 Example Use Cases
 
 ### 1. Daily Standup Preparation
 
-**Scenario:** Reggel készülsz a standup-ra, látni akarod mi történt tegnap.
+**Scenario:** Morning preparation for standup, you want to see what happened yesterday.
 
 **Claude query:**
 ```
 Show me my Jira issues that were updated in the last 24 hours
 ```
 
-**Mit csinál:**
-- `search_issues()` JQL-lel: `assignee = currentUser() AND updated >= -1d`
-- Visszaadja az összes relevant jegyet
+**What it does:**
+- `search_issues()` with JQL: `assignee = currentUser() AND updated >= -1d`
+- Returns all relevant issues
 - Status breakdown, summary
 
 ---
 
 ### 2. Sprint Planning
 
-**Scenario:** Sprint planning meeting, látni akarod mi van a backlog-ban.
+**Scenario:** Sprint planning meeting, you want to see what's in the backlog.
 
 **Claude query:**
 ```
 Search for all unassigned bugs in project KFLUXINFRA with priority High or Critical
 ```
 
-**Mit csinál:**
+**What it does:**
 - JQL: `project = KFLUXINFRA AND assignee is EMPTY AND issuetype = Bug AND priority IN (High, Critical)`
-- List of bugs prioritization-re
+- List of bugs for prioritization
 
 ---
 
 ### 3. Code Review Follow-up
 
-**Scenario:** PR merged, frissíteni kell a kapcsolódó Jira jegyet.
+**Scenario:** PR merged, need to update the related Jira issue.
 
 **Claude query:**
 ```
@@ -932,16 +932,16 @@ Add comment to KFLUXINFRA-2992: "PR #456 merged to main, deployed to staging. Re
 Then move it to "Ready for QA" status.
 ```
 
-**Mit csinál:**
-1. `add_comment()` - Komment hozzáadása
-2. `get_issue_transitions()` - Elérhető transitions
-3. `transition_issue()` - Status váltás
+**What it does:**
+1. `add_comment()` - Add comment
+2. `get_issue_transitions()` - Get available transitions
+3. `transition_issue()` - Change status
 
 ---
 
 ### 4. Bug Reporting
 
-**Scenario:** Prodban bug, gyorsan kell jegyet nyitni.
+**Scenario:** Bug in production, need to quickly open a ticket.
 
 **Claude query:**
 ```
@@ -951,24 +951,24 @@ Description: "When calling GET /api/v1/users with invalid token, server returns 
 Assign to me.
 ```
 
-**Mit csinál:**
-- `create_issue()` új jegy létrehozása
-- Visszaadja a jegy URL-t
-- Azonnal lehet tovább dolgozni
+**What it does:**
+- `create_issue()` creates new issue
+- Returns issue URL
+- Can continue working immediately
 
 ---
 
 ### 5. Epic Progress Tracking
 
-**Scenario:** Epic owner vagy, látni akarod a progress-t.
+**Scenario:** You're an epic owner, want to see progress.
 
 **Claude query:**
 ```
 Show me all issues in epic KFLUXINFRA-2756 and tell me how many are done vs in progress
 ```
 
-**Mit csinál:**
-1. `get_epic_issues()` - Child issues lekérése
+**What it does:**
+1. `get_epic_issues()` - Fetch child issues
 2. Status aggregation
 3. Progress report
 
@@ -976,23 +976,23 @@ Show me all issues in epic KFLUXINFRA-2756 and tell me how many are done vs in p
 
 ### 6. Automated Reporting
 
-**Scenario:** Heti report készítése a team-nek.
+**Scenario:** Creating weekly report for the team.
 
 **Claude query:**
 ```
 Search for all issues in project KFLUXINFRA that were closed in the last week, group by assignee
 ```
 
-**Mit csinál:**
+**What it does:**
 - JQL: `project = KFLUXINFRA AND status = Closed AND resolved >= -1w`
 - Group by assignee
 - Summary table
 
 ---
 
-## 📚 További dokumentáció
+## 📚 Additional Documentation
 
-- **[QUICKSTART.md](docs/QUICKSTART.md)** - 5 perces gyors setup
+- **[QUICKSTART.md](docs/QUICKSTART.md)** - 5-minute quick setup
 - **[CLAUDE.md](CLAUDE.md)** - AI development guide
 - **[CONTRIBUTING.md](CONTRIBUTING.md)** - Contribution guide
 - **[Jira REST API Docs](https://docs.atlassian.com/software/jira/docs/api/REST/latest/)** - Official Jira API
@@ -1002,15 +1002,7 @@ Search for all issues in project KFLUXINFRA that were closed in the last week, g
 
 ## 🤝 Contributing
 
-Contributions welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md).
-
-**Quick start:**
-1. Fork the repo
-2. Create feature branch: `git checkout -b feature/amazing-feature`
-3. Make changes and test
-4. Commit: `git commit -m 'Add amazing feature'`
-5. Push: `git push origin feature/amazing-feature`
-6. Open Pull Request
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -1020,30 +1012,10 @@ Apache License 2.0 - see [LICENSE](LICENSE) file.
 
 ---
 
-## 👤 Author
-
-**Your Name** (your-email@example.com)
-
-- GitHub: [@your-username](https://github.com/your-username)
-
----
-
-## 🙏 Acknowledgments
-
-- **MCP Protocol** - Anthropic
-- **Claude** - AI assistant
-- **Konflux Team** - Testing and feedback
-
----
-
 ## 📮 Support
 
-**Issues:**
-- Open GitHub issue
-- Contact: your-email@example.com
+Open a GitHub issue if you encounter problems.
 
 ---
 
-**Made with ❤️ for the Konflux Infrastructure Team**
-
-Last updated: 2026-03-04
+**Last updated:** 2026-03-11
